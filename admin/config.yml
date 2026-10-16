@@ -3,9 +3,6 @@ backend:
   repo: topdigitalai/my-website
   branch: main
   auth_type: pkce
-  base_url: https://decap-oauth-backend.netlify.app
-  site_id: my-website.vassoa13.workers.dev
-
 media_folder: "images"
 public_folder: "/images"
 
