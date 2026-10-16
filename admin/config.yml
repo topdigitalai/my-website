@@ -2,6 +2,7 @@ backend:
   name: github
   repo: topdigitalai/my-website
   branch: main
+  base_url: https://decap-oauth-backend.netlify.app
 
 media_folder: "images"
 public_folder: "/images"
