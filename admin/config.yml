@@ -2,6 +2,7 @@ backend:
   name: github
   repo: topdigitalai/my-website
   branch: main
+  client_id: 0v23i9BsyZsp1FS0jl0
   auth_type: pkce
 
 media_folder: "images"
