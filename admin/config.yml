@@ -2,7 +2,7 @@ backend:
   name: github
   repo: topdigitalai/my-website
   branch: main
-  base_url: https://decap-oauth.decapcms.org
+  auth_type: pkce
 
 media_folder: "images"
 public_folder: "/images"
