@@ -1,0 +1,16 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Σελίδες"
+    files:
+      - file: "index.html"
+        label: "Αρχική Σελίδα"
+        name: "index"
+        fields:
+          - { label: "Τίτλος Σελίδας", name: "title", widget: "string" }
