@@ -1,0 +1,68 @@
+media:
+  input: media
+  output: /media
+  categories: [image]
+
+content:
+  - name: homepage
+    label: Αρχική σελίδα
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: hero
+        label: Κεντρική ενότητα
+        type: object
+        fields:
+          - {name: eyebrow, label: Μικρός τίτλος πάνω από τον τίτλο, type: string}
+          - {name: title, label: Τίτλος (πρώτη γραμμή), type: string}
+          - {name: titleAccent, label: Τίτλος (δεύτερη γραμμή, μωβ), type: string}
+          - {name: text, label: Κείμενο, type: text}
+          - {name: image, label: Φωτογραφία, type: image}
+          - {name: noteSmall, label: Λευκό κουτί - μικρός τίτλος, type: string}
+          - {name: noteText, label: Λευκό κουτί - κείμενο, type: string}
+      - name: services
+        label: Υπηρεσίες
+        type: object
+        fields:
+          - {name: kicker, label: Μικρός τίτλος, type: string}
+          - {name: title, label: Τίτλος ενότητας, type: string}
+          - {name: text, label: Υπότιτλος, type: text}
+          - name: items
+            label: Κουτάκια υπηρεσιών
+            type: object
+            list: true
+            fields:
+              - {name: icon, label: Εικονίδιο (emoji, εμφανίζεται αν δεν υπάρχει φωτογραφία), type: string}
+              - {name: title, label: Τίτλος, type: string}
+              - {name: text, label: Περιγραφή, type: text}
+              - {name: image, label: Φωτογραφία (προαιρετική), type: image}
+      - name: about
+        label: Γιατί Topdigitalai
+        type: object
+        fields:
+          - {name: kicker, label: Μικρός τίτλος, type: string}
+          - {name: title, label: Τίτλος, type: string}
+          - name: paragraphs
+            label: Παράγραφοι
+            type: object
+            list: true
+            fields:
+              - {name: text, label: Κείμενο, type: text}
+          - name: points
+            label: Λίστα με τικ
+            type: object
+            list: true
+            fields:
+              - {name: text, label: Κείμενο, type: string}
+      - name: faq
+        label: Συχνές ερωτήσεις
+        type: object
+        fields:
+          - name: items
+            label: Ερωτήσεις
+            type: object
+            list: true
+            fields:
+              - {name: question, label: Ερώτηση, type: string}
+              - {name: answer, label: Απάντηση, type: text}
