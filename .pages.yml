@@ -1,7 +1,4 @@
-media:
-  input: media
-  output: /media
-  categories: [image]
+media: media
 
 content:
   - name: homepage
