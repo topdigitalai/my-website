@@ -56,4 +56,72 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}.footer{di
 <button class="btn primary" type="submit">Στείλε το αίτημά μου →</button><div class="note">* Τα στοιχεία χρησιμοποιούνται μόνο για την επικοινωνία σχετικά με το αίτημά σου.</div></form></div></section>
 </main>
 <a class="wa" href="https://wa.me/30XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a><footer class="footer"><div class="wrap foot"><strong>Topdigitalai</strong><span>Digital Marketing • Websites • E-shops • Advertising • Email • Social Media</span></div></footer>
-</body></html>
+<script>
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.card-img{width:100%;height:170px;object-fit:cover;border-radius:16px;margin-bottom:18px;display:block}';
+  document.head.appendChild(st);
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+  function setText(sel,val){var n=document.querySelector(sel);if(n&&typeof val==='string'&&val!=='')n.textContent=val;}
+  function cleanUrl(u){return String(u).replace(/["'\\\n\r()]/g,'');}
+  function fill(c){
+    var h=c.hero||{};
+    setText('.hero .eyebrow',h.eyebrow);
+    var t=document.querySelector('.hero h1');
+    if(t&&h.title){t.textContent='';t.appendChild(document.createTextNode(h.title));if(h.titleAccent){t.appendChild(document.createElement('br'));t.appendChild(el('span','',h.titleAccent));}}
+    setText('.hero p',h.text);
+    setText('.heroNote small',h.noteSmall);
+    setText('.heroNote strong',h.noteText);
+    var v=document.querySelector('.heroVisual');
+    if(v&&h.image){v.style.backgroundImage='linear-gradient(rgba(43,38,51,0.4),rgba(43,38,51,0.4)), url("'+cleanUrl(h.image)+'")';}
+    var s=c.services;
+    if(s){
+      setText('#services .kicker',s.kicker);setText('#services h2',s.title);setText('#services .head p',s.text);
+      var g=document.querySelector('#services .grid');
+      if(g&&s.items&&s.items.length){
+        g.textContent='';
+        s.items.forEach(function(it){
+          var card=el('div','card');
+          if(it.image){var im=el('img','card-img');im.src=it.image;im.alt=it.title||'';im.loading='lazy';card.appendChild(im);}
+          else if(it.icon){card.appendChild(el('div','icon',it.icon));}
+          card.appendChild(el('h3','',it.title||''));
+          card.appendChild(el('p','',it.text||''));
+          g.appendChild(card);
+        });
+      }
+    }
+    var a=c.about;
+    if(a){
+      setText('.about .kicker',a.kicker);setText('.about h2',a.title);
+      var ps=document.querySelectorAll('.about .aboutGrid > div:first-child p');
+      if(a.paragraphs&&a.paragraphs.length&&ps.length){
+        var box=ps[0].parentNode;
+        ps.forEach(function(p){p.remove();});
+        a.paragraphs.forEach(function(p){box.appendChild(el('p','',p.text||''));});
+      }
+      var pl=document.querySelector('.about .points');
+      if(pl&&a.points&&a.points.length){
+        pl.textContent='';
+        a.points.forEach(function(p){pl.appendChild(el('div','point','✓ '+(p.text||'')));});
+      }
+    }
+    var f=c.faq;
+    if(f&&f.items&&f.items.length){
+      var fl=document.querySelector('#faq .faq');
+      if(fl){
+        fl.textContent='';
+        f.items.forEach(function(q){
+          var d=el('details');
+          d.appendChild(el('summary','',q.question||''));
+          d.appendChild(el('p','',q.answer||''));
+          fl.appendChild(d);
+        });
+      }
+    }
+  }
+  fetch('content.json',{cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(fill)
+    .catch(function(e){console.warn('content.json δεν φόρτωσε',e);});
+})();
+</script></body></html>
