@@ -125,3 +125,66 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}.footer{di
     .catch(function(e){console.warn('content.json δεν φόρτωσε',e);});
 })();
 </script></body></html>
+<!-- JavaScript για τη σύνδεση της φόρμας με τον Worker -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Βρίσκουμε τη φόρμα επικοινωνίας
+    const form = document.querySelector('form') || document.getElementById('contactForm');
+
+    if (!form) return;
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Δημιουργούμε ή βρίσκουμε το σημείο για το μήνυμα επιβεβαίωσης
+      let responseDiv = document.getElementById('responseMessage');
+      if (!responseDiv) {
+        responseDiv = document.createElement('div');
+        responseDiv.id = 'responseMessage';
+        responseDiv.style.marginTop = '15px';
+        responseDiv.style.fontWeight = 'bold';
+        form.appendChild(responseDiv);
+      }
+
+      responseDiv.style.color = 'black';
+      responseDiv.innerText = 'Αποστολή μηνύματος...';
+
+      // Σημαντικό: Τα πεδία input/textarea πρέπει να έχουν name ή id: "name", "email", "message"
+      const nameInput = form.querySelector('[name="name"]') || form.querySelector('#name');
+      const emailInput = form.querySelector('[name="email"]') || form.querySelector('#email');
+      const messageInput = form.querySelector('[name="message"]') || form.querySelector('#message');
+
+      const formData = {
+        name: nameInput ? nameInput.value : '',
+        email: emailInput ? emailInput.value : '',
+        message: messageInput ? messageInput.value : ''
+      };
+
+      try {
+        // Στέλνει τα δεδομένα απευθείας στον Worker gentle-flower-0dc0
+        const response = await fetch('https://gentle-flower-0dc0.vassoa13.workers.dev', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          responseDiv.style.color = 'green';
+          responseDiv.innerText = 'Το μήνυμα στάλθηκε με επιτυχία!';
+          form.reset();
+        } else {
+          responseDiv.style.color = 'red';
+          responseDiv.innerText = result.error || 'Υπήρξε κάποιο σφάλμα κατά την αποστολή.';
+        }
+      } catch (error) {
+        responseDiv.style.color = 'red';
+        responseDiv.innerText = 'Σφάλμα σύνδεσης με τον διακομιστή.';
+        console.error(error);
+      }
+    });
+  });
+</script>
