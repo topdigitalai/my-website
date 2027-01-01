@@ -254,19 +254,24 @@ footer{padding:28px 92px 28px 0;background:var(--ink-deep);color:rgba(247,245,24
 .footer strong{color:var(--bg);font-family:var(--ff-display);font-weight:400}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;font-weight:700;font-size:14px;padding:13px 19px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 
-/* Privacy Modal */
-.modalBackdrop{position:fixed;inset:0;z-index:50;background:rgba(9,32,32,.68);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+/* Privacy Modal (Cypress & Bronze theme) */
+.modalBackdrop{position:fixed;inset:0;z-index:50;background:rgba(9,32,32,.78);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
 .modalBackdrop.open{display:flex}
-.modalBox{width:min(680px,100%);max-height:85vh;background:var(--bg);color:var(--ink);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.modalBox{width:min(700px,100%);max-height:85vh;background:var(--bg);color:var(--ink);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(176,141,87,.35);box-shadow:0 28px 70px rgba(9,32,32,.48)}
 .modalHead,.modalFoot{padding:18px 24px;border-color:var(--line);display:flex;align-items:center;justify-content:space-between}
-.modalHead{border-bottom:1px solid var(--line)}
-.modalHead h3{margin:0;font-family:var(--ff-display);font-weight:400}
-.modalClose{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:18px;cursor:pointer}
+.modalHead{border-bottom:1px solid rgba(168,213,201,.18);background:linear-gradient(135deg,var(--ink) 0%,var(--ink-deep) 100%);color:var(--bg)}
+.modalHead h3{margin:0;font-family:var(--ff-display);font-weight:400;color:var(--bg)}
+.modalClose{width:36px;height:36px;border-radius:999px;border:1px solid rgba(247,245,240,.28);background:rgba(247,245,240,.08);color:var(--bg);font-size:18px;cursor:pointer}
+.modalClose:hover{background:rgba(168,213,201,.18);color:var(--accent-soft)}
 .modalBody{padding:22px 24px;overflow-y:auto;font-size:14.5px;color:var(--muted)}
 .modalBody h4{margin:16px 0 6px;color:var(--ink)}
 .modalBody h4:first-child{margin-top:0}
-.modalFoot{border-top:1px solid var(--line);justify-content:flex-end}
+.modalBody ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.modalBody a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;font-weight:600}
+.modalBody a:hover{color:var(--accent)}
+.modalFoot{border-top:1px solid var(--line);justify-content:flex-end;background:var(--surface)}
 .modalFoot .btn.primary{background:var(--ink);color:var(--bg)}
+.modalFoot .btn.primary:hover{background:var(--accent);color:var(--ink)}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -460,7 +465,7 @@ footer{padding:28px 92px 28px 0;background:var(--ink-deep);color:rgba(247,245,24
         <p>Συμπλήρωσε τη φόρμα και θα σου απαντήσουμε σύντομα για μια δωρεάν αρχική συζήτηση.</p>
       </div>
       <form class="form rv" name="contact" method="POST">
-        <p style="display:none"><label>Μην το συμπληρώσεις: <input name="bot-field"></label></p>
+        <p style="display:none"><label>Μην το συμπληρώσεις: <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
         <div class="fields">
           <div class="field"><label>Όνομα *</label><input name="name" required placeholder="Το όνομά σου"></div>
           <div class="field"><label>Email *</label><input type="email" name="email" required placeholder="email@example.com"></div>
@@ -512,12 +517,33 @@ footer{padding:28px 92px 28px 0;background:var(--ink-deep);color:rgba(247,245,24
       <button type="button" class="modalClose" id="privacyClose" aria-label="Κλείσιμο">×</button>
     </div>
     <div class="modalBody">
-      <h4>1. Υπεύθυνος Επεξεργασίας</h4>
-      <p>Το Topdigitalai επεξεργάζεται τα στοιχεία που υποβάλλετε μέσω της φόρμας επικοινωνίας αποκλειστικά για την αξιολόγηση του αιτήματός σας και την επικοινωνία μαζί σας.</p>
-      <h4>2. Δεδομένα που συλλέγονται</h4>
-      <p>Όνομα, email, προαιρετικά τηλέφωνο και επιχείρηση, επιλεγμένη υπηρεσία και περιεχόμενο μηνύματος.</p>
-      <h4>3. Χρόνος διατήρησης &amp; δικαιώματα</h4>
-      <p>Τα δεδομένα διατηρούνται μόνο για όσο απαιτείται για τη συνεννόηση και δεν διατίθενται σε τρίτους για εμπορική χρήση. Έχετε δικαίωμα ενημέρωσης, διόρθωσης ή διαγραφής.</p>
+      <p>Στην Top Digital AI, προτεραιότητά μας είναι η διαφάνεια και η προστασία των προσωπικών πληροφοριών των επισκεπτών της ιστοσελίδας μας (topdigitalai.pages.dev). Στο παρόν κείμενο περιγράφουμε με σαφήνεια τον τρόπο με τον οποίο διαχειριζόμαστε τα δεδομένα σας.</p>
+
+      <h4>1. Συλλογή Πληροφοριών</h4>
+      <p>Προβαίνουμε στη συλλογή αποκλειστικά των δεδομένων που είναι απαραίτητα για την επικοινωνία και την παροχή των υπηρεσιών μας:</p>
+      <ul>
+        <li><strong>Πληροφορίες που μας παρέχετε εσείς:</strong> Όταν συμπληρώνετε τη φόρμα ενδιαφέροντος, ζητάτε δωρεάν αξιολόγηση της επιχείρησής σας ή επικοινωνείτε μαζί μας μέσω μηνυμάτων (email, τηλέφωνο, εφαρμογές messaging), συλλέγουμε τα στοιχεία που δηλώνετε οικειοθελώς (π.χ. ονοματεπώνυμο, στοιχεία επικοινωνίας, αντικείμενο δραστηριότητας).</li>
+      </ul>
+
+      <h4>2. Σκοπός Επεξεργασίας</h4>
+      <p>Τα στοιχεία που συγκεντρώνονται αξιοποιούνται αποκλειστικά για:</p>
+      <ul>
+        <li>Την αξιολόγηση των αναγκών της επιχείρησής σας και την απάντηση στα αιτήματά σας.</li>
+        <li>Τη σχεδίαση, προσαρμογή και υλοποίηση των υπηρεσιών και λύσεων που ζητάτε ή συμφωνούμε.</li>
+        <li>Τη διατήρηση της μεταξύ μας επικοινωνίας.</li>
+      </ul>
+      <p>Δεσμευόμαστε ότι τα προσωπικά σας στοιχεία δεν πωλούνται, δεν παραχωρούνται και δεν κοινοποιούνται σε τρίτους για προωθητικούς ή διαφημιστικούς σκοπούς.</p>
+
+      <h4>3. Επεξεργασία Δεδομένων, Εργαλεία &amp; Ασφάλεια</h4>
+      <p>Για την ασφαλή λειτουργία της ιστοσελίδας, την προστασία της φόρμας από αυτοματοποιημένα μηνύματα (spam), την αποστολή των μηνυμάτων σας στο email επικοινωνίας μας και τη διευκόλυνση της επικοινωνίας, χρησιμοποιούμε αξιόπιστους τρίτους παρόχους υπηρεσιών φιλοξενίας, ασφάλειας δικτύου, αποστολής ηλεκτρονικού ταχυδρομείου και καναλιών άμεσης αλληλεπίδρασης/messaging. Η επεξεργασία δεδομένων σε αυτά τα εργαλεία διέπεται από τα σύγχρονα πρότυπα ασφαλείας και τις αντίστοιχες πολιτικές απορρήτου των παρόχων τους.</p>
+
+      <h4>4. Χρόνος Διατήρησης</h4>
+      <p>Διατηρούμε τα στοιχεία επικοινωνίας και τα μηνύματά σας μόνο για όσο διάστημα απαιτείται για την ολοκλήρωση της επικοινωνίας μας, την παροχή των υπηρεσιών μας ή τη συμμόρφωση με τυχόν νόμιμες υποχρεώσεις μας.</p>
+
+      <h4>5. Τα Δικαιώματά σας</h4>
+      <ul>
+        <li>Σύμφωνα με τον Γενικό Κανονισμό για την Προστασία Δεδομένων (GDPR), έχετε το δικαίωμα πρόσβασης, διόρθωσης, διαγραφής ή περιορισμού της επεξεργασίας των δεδομένων σας. Για να ασκήσετε οποιοδήποτε από αυτά τα δικαιώματα ή για απορίες σχετικά με τα δεδομένα σας, μπορείτε να επικοινωνήσετε μαζί μας μέσω της <a href="#contact">φόρμας επικοινωνίας</a>.</li>
+      </ul>
     </div>
     <div class="modalFoot">
       <button type="button" class="btn primary" id="privacyOk">Κατάλαβα</button>
@@ -541,6 +567,7 @@ footer{padding:28px 92px 28px 0;background:var(--ink-deep);color:rgba(247,245,24
   function openModal(){lastFocus=document.activeElement;modal.classList.add('open');if(okBtn)okBtn.focus();}
   function closeModal(){modal.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
   document.querySelectorAll('[data-open-privacy]').forEach(function(el){el.addEventListener('click',openModal);});
+  modal.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){closeModal();});});
   if(closeBtn)closeBtn.addEventListener('click',closeModal);
   if(okBtn)okBtn.addEventListener('click',closeModal);
   modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
@@ -596,7 +623,7 @@ footer{padding:28px 92px 28px 0;background:var(--ink-deep);color:rgba(247,245,24
       if(g&&validServices.length){
         g.textContent='';
         validServices.forEach(function(it){
-          var card=el('div','card');
+          var card=el('div','card rv in');
           var cImg=safeUrl(it.image);
           if(cImg){
             var im=el('img','card-img');
