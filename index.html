@@ -19,12 +19,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<!-- Cloudflare Turnstile -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 <!-- SEO Structured Data (JSON-LD) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Topdigitalai",
+  "url": "https://topdigitalai.pages.dev",
   "description": "Ομάδα Digital Marketing: Websites, E-shops, Meta Ads, Google Ads, Email Marketing, Social Media και Digital Strategy.",
   "areaServed": "GR",
   "telephone": "+306985051284",
@@ -110,7 +114,7 @@ a{text-decoration:none;color:inherit}
 /* Mobile Drawer */
 .mobileNav{
   display:none;
-  position:fixed;top:70px;left:0;right:0;z-index:19;
+  position:fixed;top:78px;left:0;right:0;z-index:19;
   background:#fcfbfef7;
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
@@ -267,7 +271,13 @@ section{padding:100px 0}
   margin:16px 0 6px;cursor:pointer;line-height:1.5;
 }
 .consent input{margin-top:3px;accent-color:var(--purple)}
-.form .btn{margin-top:12px;width:100%;padding:15px}
+.linkBtn{
+  background:none;border:0;padding:0;margin:0;
+  font:inherit;color:inherit;text-decoration:underline;
+  cursor:pointer;
+}
+.turnstileWrap{margin-top:14px}
+.form .btn{margin-top:14px;width:100%;padding:15px}
 .note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
 #responseMessage{
   margin-top:14px;padding:12px 14px;border-radius:12px;
@@ -278,11 +288,11 @@ section{padding:100px 0}
 #responseMessage.err{display:block;background:#fdecec;color:#9b2226;border:1px solid #f5c2c2}
 
 /* Footer & WhatsApp */
-footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
+footer{padding:28px 92px 28px 0;background:#241936;color:#baaeca;font-size:13px}
 .footer{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
 .footer strong{color:#fff}
 .footerLinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.footerLinks a:hover{color:#fff}
+.footerLinks button:hover{color:#fff}
 .wa{
   position:fixed;right:18px;bottom:18px;z-index:30;
   background:#25d366;color:#fff;
@@ -292,6 +302,42 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
   transition:transform .2s var(--ease);
 }
 .wa:hover{transform:translateY(-3px)}
+
+/* Privacy Modal */
+.modalBackdrop{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(24,16,38,.65);
+  backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modalBackdrop.open{display:flex}
+.modalBox{
+  width:min(680px,100%);max-height:85vh;
+  background:#fff;color:var(--ink);
+  border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.modalHead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:20px 24px;border-bottom:1px solid var(--line);
+}
+.modalHead h3{margin:0;font-size:19px}
+.modalClose{
+  width:36px;height:36px;border-radius:999px;
+  border:1px solid var(--line);background:var(--cream);
+  font-size:18px;font-weight:700;cursor:pointer;
+}
+.modalBody{
+  padding:22px 24px;overflow-y:auto;
+  font-size:14.5px;color:var(--muted);line-height:1.7;
+}
+.modalBody h4{margin:16px 0 6px;color:var(--ink);font-size:15px}
+.modalBody h4:first-child{margin-top:0}
+.modalFoot{
+  padding:16px 24px;border-top:1px solid var(--line);
+  display:flex;justify-content:flex-end;
+}
 
 /* Scroll Reveal Animations */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
@@ -309,6 +355,7 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
 }
 @media(max-width:620px){
   .nav{height:70px}
+  .mobileNav{top:70px}
   .hero{padding:112px 0 75px}
   .heroGrid{gap:38px}
   h1{font-size:40px;letter-spacing:-2px}
@@ -319,6 +366,7 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
   .head h2{font-size:34px}
   .heroVisual{min-height:360px;border-radius:150px 28px 28px 28px}
   .form{padding:24px}
+  footer{padding-bottom:76px;padding-right:0}
 }
 </style>
 </head>
@@ -327,7 +375,7 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
 <header class="header">
   <div class="wrap nav">
     <a class="logo" href="#">Top<i>digital</i>ai</a>
-    <nav class="links">
+    <nav class="links" aria-label="Κύρια πλοήγηση">
       <a href="#services">Υπηρεσίες</a>
       <a href="#process">Πώς δουλεύουμε</a>
       <a href="#faq">FAQ</a>
@@ -393,7 +441,7 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
         <div class="card rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></div>
           <h3>Meta Ads</h3>
-          <p>Facebook & Instagram campaigns με στόχευση, δημιουργικά και βελτιστοποίηση.</p>
+          <p>Facebook &amp; Instagram campaigns με στόχευση, δημιουργικά και βελτιστοποίηση.</p>
         </div>
         <div class="card rv">
           <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
@@ -445,7 +493,7 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
         <div class="kicker">Γιατί Topdigitalai</div>
         <h2>Ομάδα ειδικών. Ένας υπεύθυνος για όλα.</h2>
         <p>Σε μικρές επιχειρήσεις και σε μεγαλύτερα e-shops, η απόδοση έρχεται όταν όλα τα κομμάτια δουλεύουν μαζί, όχι όταν τα αναθέτεις σε τέσσερις διαφορετικούς ανθρώπους που δεν μιλάνε μεταξύ τους.</p>
-        <p>Έχεις έναν υπεύθυνο επικοινωνίας και πίσω του ειδικούς σε strategy & ads, web & e-shop, content και email marketing.</p>
+        <p>Έχεις έναν υπεύθυνο επικοινωνίας και πίσω του ειδικούς σε strategy &amp; ads, web &amp; e-shop, content και email marketing.</p>
       </div>
       <div class="points rv">
         <div class="point">✓ Προσαρμοσμένη λύση στις ανάγκες της επιχείρησής σου</div>
@@ -469,7 +517,7 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
         <details><summary>Χρειάζομαι website ή landing page;</summary><p>Εξαρτάται από τον στόχο. Για μια συγκεκριμένη υπηρεσία ή καμπάνια μπορεί να αρκεί landing page, ενώ για ολοκληρωμένη παρουσία μπορεί να χρειάζεται website ή e-shop.</p></details>
         <details><summary>Πόσο κοστίζει μια ιστοσελίδα, ένα e-shop ή μια διαφημιστική καμπάνια;</summary><p>Το κόστος εξαρτάται από το είδος του έργου και τις απαιτήσεις του, οπότε δεν υπάρχει μία τιμή για όλους. Μετά την αρχική συζήτηση παίρνεις γραπτή πρόταση με περιεχόμενο, κόστος και χρόνο υλοποίησης πριν ξεκινήσουμε.</p></details>
         <details><summary>Αναλαμβάνετε Social Media και Email Marketing;</summary><p>Ναι. Μπορούν να αποτελέσουν αυτόνομη υπηρεσία ή μέρος μιας ευρύτερης digital στρατηγικής, ιδίως για e-shops που θέλουν να φέρνουν πελάτες πίσω.</p></details>
-        <details><summary>Ποιος αναλαμβάνει τι;</summary><p>Έχεις έναν υπεύθυνο επικοινωνίας που καταγράφει τις ανάγκες σου και συντονίζει την ομάδα. Πίσω του δουλεύουν ειδικοί σε strategy & ads, web & e-shop, content και email marketing.</p></details>
+        <details><summary>Ποιος αναλαμβάνει τι;</summary><p>Έχεις έναν υπεύθυνο επικοινωνίας που καταγράφει τις ανάγκες σου και συντονίζει την ομάδα. Πίσω του δουλεύουν ειδικοί σε strategy &amp; ads, web &amp; e-shop, content και email marketing.</p></details>
         <details><summary>Τι χρειάζεται να σας στείλω για αρχή;</summary><p>Το όνομα και το αντικείμενο της επιχείρησής σου, τι σε ενδιαφέρει και έναν τρόπο επικοινωνίας. Αν έχεις ήδη website ή προφίλ, πρόσθεσε το link.</p></details>
         <details><summary>Πώς ξεκινάμε;</summary><p>Με μια δωρεάν αρχική αξιολόγηση, τηλεφωνικά ή μέσω email, για να δούμε τι χρειάζεται πραγματικά η επιχείρησή σου.</p></details>
       </div>
@@ -508,7 +556,10 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
           </div>
           <div class="field full"><label>Μήνυμα</label><textarea name="message" placeholder="Πες μας λίγα λόγια για την επιχείρησή σου και τι θέλεις να πετύχεις."></textarea></div>
         </div>
-        <label class="consent"><input type="checkbox" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου για την επικοινωνία (<a href="/privacy.html" style="text-decoration:underline">πολιτική απορρήτου</a>).</span></label>
+        <label class="consent"><input type="checkbox" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου για την επικοινωνία (<button type="button" class="linkBtn" data-open-privacy>πολιτική απορρήτου</button>).</span></label>
+        <div class="turnstileWrap">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHMfQLQgzWLhujsU"></div>
+        </div>
         <button class="btn primary" type="submit">Στείλε το αίτημά μου →</button>
         <div id="responseMessage" aria-live="polite"></div>
         <div class="note">* Τα στοιχεία χρησιμοποιούνται μόνο για την επικοινωνία σχετικά με το αίτημά σου.</div>
@@ -523,9 +574,29 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
   <div class="wrap footer">
     <strong>Topdigitalai</strong>
     <span>Digital Marketing • Websites • E-shops • Advertising • Email • Social Media</span>
-    <div class="footerLinks"><a href="/privacy.html">Πολιτική Απορρήτου</a></div>
+    <div class="footerLinks"><button type="button" class="linkBtn" data-open-privacy>Πολιτική Απορρήτου</button></div>
   </div>
 </footer>
+
+<div class="modalBackdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modalBox">
+    <div class="modalHead">
+      <h3 id="privacyTitle">Πολιτική Απορρήτου</h3>
+      <button type="button" class="modalClose" id="privacyClose" aria-label="Κλείσιμο">×</button>
+    </div>
+    <div class="modalBody">
+      <h4>1. Υπεύθυνος Επεξεργασίας</h4>
+      <p>Το Topdigitalai επεξεργάζεται τα στοιχεία που υποβάλλετε μέσω της φόρμας επικοινωνίας αποκλειστικά για την αξιολόγηση του αιτήματός σας και την επικοινωνία μαζί σας.</p>
+      <h4>2. Δεδομένα που συλλέγονται</h4>
+      <p>Όνομα, email, προαιρετικά τηλέφωνο και επιχείρηση, επιλεγμένη υπηρεσία και περιεχόμενο μηνύματος.</p>
+      <h4>3. Χρόνος διατήρησης &amp; δικαιώματα</h4>
+      <p>Τα δεδομένα διατηρούνται μόνο για όσο απαιτείται για τη συνεννόηση και δεν διατίθενται σε τρίτους για εμπορική χρήση. Έχετε δικαίωμα ενημέρωσης, διόρθωσης ή διαγραφής.</p>
+    </div>
+    <div class="modalFoot">
+      <button type="button" class="btn primary" id="privacyOk">Κατάλαβα</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* Mobile menu toggle */
@@ -540,6 +611,31 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
     btn.setAttribute('aria-expanded',open?'true':'false');
   });
   nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+})();
+
+/* Privacy modal */
+(function(){
+  var modal=document.getElementById('privacyModal');
+  var closeBtn=document.getElementById('privacyClose');
+  var okBtn=document.getElementById('privacyOk');
+  if(!modal)return;
+  var lastFocus=null;
+  function openModal(){
+    lastFocus=document.activeElement;
+    modal.classList.add('open');
+    if(okBtn)okBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-privacy]').forEach(function(el){
+    el.addEventListener('click',openModal);
+  });
+  if(closeBtn)closeBtn.addEventListener('click',closeModal);
+  if(okBtn)okBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
 })();
 
 /* Scroll reveal animations */
@@ -561,7 +657,12 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
 (function(){
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
   function setText(sel,val){var n=document.querySelector(sel);if(n&&typeof val==='string'&&val!=='')n.textContent=val;}
-  function cleanUrl(u){return String(u).replace(/["'\\\n\r()]/g,'');}
+  function safeUrl(u){
+    var s=String(u||'').trim();
+    if(!s)return '';
+    if(/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(s))return s.replace(/["'\\\n\r()]/g,'');
+    return '';
+  }
   function fill(c){
     var h=c.hero||{};
     setText('.hero .eyebrow',h.eyebrow);
@@ -571,7 +672,8 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
     setText('.heroNote small',h.noteSmall);
     setText('.heroNote strong',h.noteText);
     var v=document.querySelector('.heroVisual');
-    if(v&&h.image){v.style.backgroundImage='linear-gradient(rgba(43,38,51,0.38),rgba(43,38,51,0.38)), url("'+cleanUrl(h.image)+'")';}
+    var hImg=safeUrl(h.image);
+    if(v&&hImg){v.style.backgroundImage='linear-gradient(rgba(43,38,51,0.38),rgba(43,38,51,0.38)), url("'+hImg+'")';}
 
     var s=c.services;
     if(s){
@@ -581,7 +683,8 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
         g.textContent='';
         s.items.forEach(function(it){
           var card=el('div','card');
-          if(it.image){var im=el('img','card-img');im.src=it.image;im.alt=it.title||'';im.loading='lazy';card.appendChild(im);}
+          var cImg=safeUrl(it.image);
+          if(cImg){var im=el('img','card-img');im.src=cImg;im.alt=it.title||'Υπηρεσία';im.loading='lazy';card.appendChild(im);}
           else if(it.icon){card.appendChild(el('div','icon',it.icon));}
           card.appendChild(el('h3','',it.title||''));
           card.appendChild(el('p','',it.text||''));
@@ -630,11 +733,16 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
 </script>
 
 <script>
-/* Φόρμα επικοινωνίας: στέλνει τα στοιχεία στον Worker gentle-flower-0dc0 (Resend → email). */
+/* Φόρμα επικοινωνίας: στέλνει τα στοιχεία στον Worker gentle-flower-0dc0 (Turnstile + Resend → email). */
 (function(){
   var WORKER_URL='https://gentle-flower-0dc0.vassoa13.workers.dev';
   var form=document.querySelector('form[name="contact"]');
   if(!form)return;
+  function resetTurnstile(){
+    if(window.turnstile&&typeof window.turnstile.reset==='function'){
+      try{window.turnstile.reset();}catch(_){}
+    }
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var bot=form.querySelector('[name="bot-field"]');
@@ -642,16 +750,43 @@ footer{padding:28px 0;background:#241936;color:#baaeca;font-size:13px}
     var msg=document.getElementById('responseMessage');
     var btn=form.querySelector('button[type="submit"]');
     function val(n){var f=form.querySelector('[name="'+n+'"]');return f?f.value:'';}
-    var data={name:val('name'),email:val('email'),phone:val('phone'),business:val('business'),service:val('service'),message:val('message')};
+    var tsInput=form.querySelector('[name="cf-turnstile-response"]');
+    var turnstileToken=tsInput?tsInput.value:'';
+    if(!turnstileToken){
+      msg.className='err';
+      msg.textContent='Παρακαλώ ολοκληρώστε τον έλεγχο ασφαλείας.';
+      return;
+    }
+    var data={
+      name:val('name'),
+      email:val('email'),
+      phone:val('phone'),
+      business:val('business'),
+      service:val('service'),
+      message:val('message'),
+      turnstileToken:turnstileToken
+    };
     msg.className='info';msg.textContent='Αποστολή μηνύματος...';
     if(btn)btn.disabled=true;
     fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,body:j};});})
       .then(function(res){
-        if(res.ok){msg.className='ok';msg.textContent='Το μήνυμα στάλθηκε με επιτυχία!';form.reset();}
-        else{msg.className='err';msg.textContent=(res.body&&res.body.error)||'Υπήρξε κάποιο σφάλμα κατά την αποστολή.';}
+        if(res.ok){
+          msg.className='ok';
+          msg.textContent='Το μήνυμα στάλθηκε με επιτυχία!';
+          form.reset();
+          resetTurnstile();
+        } else {
+          msg.className='err';
+          msg.textContent=(res.body&&res.body.error)||'Υπήρξε κάποιο σφάλμα κατά την αποστολή.';
+          resetTurnstile();
+        }
       })
-      .catch(function(){msg.className='err';msg.textContent='Σφάλμα σύνδεσης. Δοκίμασε ξανά.';})
+      .catch(function(){
+        msg.className='err';
+        msg.textContent='Σφάλμα σύνδεσης. Δοκίμασε ξανά.';
+        resetTurnstile();
+      })
       .then(function(){if(btn)btn.disabled=false;});
   });
 })();
